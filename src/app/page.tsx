@@ -1,103 +1,130 @@
-import Image from "next/image";
+// app/apple/page.tsx
+"use client";
 
-export default function Home() {
-  return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
+import React from "react";
+
+export const SITE_CONFIG = {
+  siteKey: "apple",
+  title: "Apple — Hassan",
+  nav: ["Mac", "iPad", "iPhone", "Watch", "AirPods", "TV & Home", "Support"],
+  heroTitle: "iPhone 15 Pro",
+  heroSubtitle: "Titanium. So strong. So light. So Pro. Designed by Hassan.",
+  heroImage:
+    "https://images.unsplash.com/photo-1603899123097-0f18b6b46f1a?auto=format&fit=crop&w=1600&q=80"
+};
+
+const Header: React.FC<{ config: typeof SITE_CONFIG }> = ({ config }) => (
+  <header className="sticky top-0 z-50 bg-white border-b">
+    <div className="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between">
+      <div className="font-bold text-xl"></div>
+      <nav className="hidden md:flex gap-6 text-sm">
+        {config.nav.map((n) => (
+          <a key={n} href="#" className="hover:underline">
+            {n}
+          </a>
+        ))}
+      </nav>
+      <div className="hidden md:flex gap-3">
+        <button className="text-sm">Search</button>
+        <button className="text-sm">Bag</button>
+      </div>
+      <div className="md:hidden">
+        <button className="px-3 py-2 border rounded-md">Menu</button>
+      </div>
+    </div>
+  </header>
+);
+
+const Hero: React.FC<{ config: typeof SITE_CONFIG }> = ({ config }) => (
+  <section className="bg-black text-white text-center">
+    <div className="max-w-5xl mx-auto px-6 py-20">
+      <h1 className="text-5xl md:text-6xl font-bold">{config.heroTitle}</h1>
+      <p className="mt-4 text-lg">{config.heroSubtitle}</p>
+      <div className="mt-6 flex gap-6 justify-center">
+        <button className="px-6 py-3 bg-white text-black rounded-md font-medium">
+          Learn more
+        </button>
+        <button className="px-6 py-3 bg-blue-600 rounded-md font-medium">
+          Buy
+        </button>
+      </div>
+      <div className="mt-10">
+        <img
+          src={config.heroImage}
+          alt="Apple Hero"
+          className="mx-auto rounded-xl shadow-lg"
         />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+      </div>
+    </div>
+  </section>
+);
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+const ProductCard: React.FC<{ title: string; subtitle: string; img: string }> = ({
+  title,
+  subtitle,
+  img
+}) => (
+  <div className="bg-white text-center rounded-xl overflow-hidden shadow">
+    <img src={img} alt={title} className="w-full h-80 object-cover" />
+    <div className="p-6">
+      <h3 className="text-2xl font-bold">{title}</h3>
+      <p className="mt-2 text-gray-600">{subtitle}</p>
+      <div className="mt-4 flex gap-4 justify-center">
+        <button className="text-blue-600 font-medium">Learn more</button>
+        <button className="text-blue-600 font-medium">Buy</button>
+      </div>
+    </div>
+  </div>
+);
+
+const Products: React.FC = () => {
+  const products = [
+    {
+      title: "MacBook Pro",
+      subtitle: "Supercharged by M3 chip. Built by Hassan.",
+      img: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=1200&q=80"
+    },
+    {
+      title: "Apple Watch",
+      subtitle: "A healthy leap ahead.",
+      img: "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1200&q=80"
+    },
+    {
+      title: "AirPods Pro",
+      subtitle: "Rebuilt from the sound up.",
+      img: "https://images.unsplash.com/photo-1585386959984-a41552231693?auto=format&fit=crop&w=1200&q=80"
+    }
+  ];
+  return (
+    <section className="max-w-7xl mx-auto px-6 py-20 grid md:grid-cols-3 gap-8">
+      {products.map((p, i) => (
+        <ProductCard key={i} {...p} />
+      ))}
+    </section>
+  );
+};
+
+const Footer: React.FC = () => (
+  <footer className="bg-gray-100 border-t">
+    <div className="max-w-7xl mx-auto px-6 py-10 text-sm text-gray-600 flex flex-col md:flex-row justify-between">
+      <div>© {new Date().getFullYear()} Hassan — Apple Style Demo</div>
+      <div className="flex gap-4">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+);
+
+export default function Page() {
+  const config = SITE_CONFIG;
+  return (
+    <div className="min-h-screen bg-white text-gray-900">
+      <Header config={config} />
+      <Hero config={config} />
+      <Products />
+      <Footer />
     </div>
   );
 }
